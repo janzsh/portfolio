@@ -7,11 +7,18 @@
   <rect width="1200" height="630" fill="#0a0c14"/>
   <rect width="1200" height="630" fill="url(#glow-a)"/>
   <rect width="1200" height="630" fill="url(#glow-b)"/>
+  <!-- Ring behind the portrait; scripts/build-og.mjs composites the photo inside it. -->
+  <circle cx="955" cy="300" r="166" fill="none" stroke="url(#g)" stroke-width="6"/>
   <g font-family="JetBrainsMono Nerd Font, JetBrains Mono, monospace">
-    <text x="80" y="110" fill="#45c0f0" font-size="26">// janz.dev</text>
-    <text x="80" y="300" fill="#e9eef8" font-size="80" font-weight="700">Juan Camilo Zúñiga</text>
-    <text x="80" y="390" fill="url(#g)" font-size="52" font-weight="700">Software Engineer</text>
-    <text x="80" y="460" fill="#96a0b6" font-size="30">Backend · Frontend · Cloud</text>
+    <rect x="80" y="76" width="300" height="44" rx="22" fill="#45c0f0" fill-opacity=".12" stroke="#45c0f0" stroke-opacity=".5"/>
+    <circle cx="106" cy="98" r="7" fill="#3ee0a8"/>
+    <text x="124" y="106" fill="#e9eef8" font-size="22">Open to new roles</text>
+    <text x="80" y="236" fill="#e9eef8" font-size="58" font-weight="700">Juan Camilo Zúñiga</text>
+    <text x="80" y="306" fill="url(#g)" font-size="46" font-weight="700">Backend Engineer</text>
+    <text x="80" y="366" fill="#96a0b6" font-size="26">Python · TypeScript · Go · SQL · AWS</text>
+    <text x="80" y="452" fill="#e9eef8" font-size="40" font-weight="700">13×</text>
+    <text x="170" y="450" fill="#96a0b6" font-size="22">ETL throughput, rebuilt in production</text>
+    <text x="80" y="560" fill="#45c0f0" font-size="24">janzsh.com</text>
+    <text x="250" y="560" fill="#96a0b6" font-size="22">Remote · UTC−5</text>
   </g>
-  <rect x="80" y="520" width="120" height="6" rx="3" fill="url(#g)"/>
 </svg>
