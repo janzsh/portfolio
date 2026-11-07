@@ -9,6 +9,9 @@ const graph = (locale: 'en' | 'es' = 'en') =>
     knowsAbout: ['Python', 'Go'],
     knowsLanguage: ['Spanish', 'English'],
     location: 'Santa Marta, Colombia',
+    worksFor: { name: 'Acme S.A.S', url: 'https://acme.example/' },
+    alumniOf: ['Universidad del Magdalena'],
+    image: 'https://janzsh.com/_astro/me.webp',
   })['@graph'];
 
 describe('siteJsonLd', () => {
@@ -31,6 +34,29 @@ describe('siteJsonLd', () => {
     });
   });
 
+  it('links the person to their current employer, their school and their portrait', () => {
+    const person = graph().find((node) => node['@type'] === 'Person');
+    expect(person).toMatchObject({
+      worksFor: { '@type': 'Organization', name: 'Acme S.A.S', url: 'https://acme.example/' },
+      alumniOf: [{ '@type': 'EducationalOrganization', name: 'Universidad del Magdalena' }],
+      image: 'https://janzsh.com/_astro/me.webp',
+    });
+  });
+
+  it('leaves out the employer when the person is between roles', () => {
+    const person = siteJsonLd({
+      jobTitle: 'Software Engineer',
+      description: 'Builds things.',
+      locale: 'en',
+      knowsAbout: [],
+      knowsLanguage: [],
+      location: 'Santa Marta, Colombia',
+      alumniOf: [],
+    })['@graph'].find((node) => node['@type'] === 'Person');
+    expect(person).not.toHaveProperty('worksFor');
+    expect(person).not.toHaveProperty('image');
+  });
+
   it('does not publish contact details that spam bots could harvest', () => {
     const person = graph().find((node) => node['@type'] === 'Person');
     expect(person).not.toHaveProperty('email');
@@ -41,7 +67,7 @@ describe('siteJsonLd', () => {
     const nodes = graph('es');
     const person = nodes.find((node) => node['@type'] === 'Person');
     const site = nodes.find((node) => node['@type'] === 'WebSite');
-    expect(site).toMatchObject({ url: 'https://janz.dev', inLanguage: 'es' });
+    expect(site).toMatchObject({ url: 'https://janzsh.com', inLanguage: 'es' });
     expect(site?.publisher).toEqual({ '@id': person?.['@id'] });
   });
 });

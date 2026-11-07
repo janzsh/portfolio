@@ -64,12 +64,15 @@ export async function getSkills(locale: Locale) {
 
 export type ProjectItem = Awaited<ReturnType<typeof getProjects>>[number];
 
-/** What search engines and models read about the person: production stack, spoken languages, base. */
+/** What search engines and models read about the person: stack, languages, base, employer and school. */
 export async function getPersonFacts(locale: Locale) {
-  const [stack, profile] = await Promise.all([getStack(), getProfile(locale)]);
+  const [stack, profile, experience, education] = await Promise.all([getStack(), getProfile(locale), getExperience(locale), getEducation(locale)]);
+  const current = experience.find((job) => !job.end);
   return {
     knowsAbout: stackByStatus(stack).production,
     knowsLanguage: profile.languages.map((language) => language.name),
     location: profile.location,
+    worksFor: current && { name: current.company, url: current.url },
+    alumniOf: education.map((school) => school.institution),
   };
 }

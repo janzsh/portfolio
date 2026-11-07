@@ -4,7 +4,7 @@ import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 
-const SITE = 'https://janz.dev';
+const SITE = 'https://janzsh.com';
 
 export default defineConfig({
   site: SITE,
