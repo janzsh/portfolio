@@ -9,6 +9,8 @@ import { localePath } from '../../i18n/paths';
 import { ui } from '../../i18n/ui';
 import type { Locale } from '../../i18n/locales';
 import ArrowLink from '../../ui/ArrowLink.astro';
+import Button from '../../ui/Button.astro';
+import { resumePdfPath } from '../../config/resume-pdf';
 import { toExperienceView, type ExperienceEntry } from '../experience/to-view';
 import { displayUrl } from './display-url';
 import { skillLines } from './skill-lines';
@@ -26,13 +28,17 @@ const t = ui(locale);
 
 const jobs = experience.map((entry) => toExperienceView(entry, locale, t.resumePage.present));
 const lines = skillLines(groups, t.skills.learning);
-const realProjects = projects.filter((project) => !project.placeholder);
+// Only the highlights: the PDF has to fit on two pages.
+const realProjects = projects.filter((project) => project.featured && !project.placeholder);
 // Email and phone are intentionally absent: this page is public HTML that scrapers read.
 const contact = [SITE.url, SITE.social.linkedin, SITE.social.github].map((href) => ({ href, text: displayUrl(href) }));
 ---
 <div class="resume-toolbar">
   <ArrowLink href={localePath(locale)} direction="back">{t.resumePage.back}</ArrowLink>
-  <button class="button button--primary" type="button" data-print>{t.resumePage.print}</button>
+  <div class="resume-toolbar__actions">
+    <Button variant="ghost" class="resume-toolbar__print">{t.resumePage.print}</Button>
+    <Button href={resumePdfPath(locale)} download>{t.resumePage.download}</Button>
+  </div>
 </div>
 
 <article class="sheet">
@@ -91,7 +97,7 @@ const contact = [SITE.url, SITE.social.linkedin, SITE.social.github].map((href) 
 </article>
 
 <script>
-  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+  document.querySelector('.resume-toolbar__print')?.addEventListener('click', () => window.print());
 </script>
 
 <style lang="scss">
@@ -107,6 +113,12 @@ const contact = [SITE.url, SITE.social.linkedin, SITE.social.github].map((href) 
 
     @media print {
       display: none;
+    }
+
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
     }
   }
 
@@ -171,6 +183,7 @@ const contact = [SITE.url, SITE.social.linkedin, SITE.social.github].map((href) 
       text-transform: uppercase;
       color: rgb(var(--color-accent-text));
       border-bottom: 1px solid rgb(var(--color-border));
+      break-after: avoid;
     }
 
     &__item {
@@ -217,10 +230,13 @@ const contact = [SITE.url, SITE.social.linkedin, SITE.social.github].map((href) 
       color: rgb(var(--color-fg-muted));
     }
 
+    // Denser on paper so the whole résumé fits on two pages.
     @media print {
       width: 100%;
       margin: 0;
       padding: 0;
+      font-size: 0.86rem;
+      line-height: 1.45;
       border-radius: 0;
       box-shadow: none;
     }

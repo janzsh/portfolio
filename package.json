@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "check": "astro sync && tsc --noEmit",
     "og": "node scripts/build-og.mjs",
+    "cv": "node scripts/build-cv.mjs",
     "verify": "pnpm run check && pnpm run test && astro build",
     "audit:web": "node scripts/audit-web.mjs"
   },

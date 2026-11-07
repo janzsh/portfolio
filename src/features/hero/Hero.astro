@@ -1,5 +1,6 @@
 ---
 import Button from '../../ui/Button.astro';
+import { resumePdfPath } from '../../config/resume-pdf';
 import { decoration } from '../../ui/decorations';
 import type { Profile } from '../../schemas/profile';
 import { ui } from '../../i18n/ui';
@@ -24,6 +25,7 @@ const { lead, accent } = splitHeadline(profile.headline);
     <div class="hero__cta">
       <Button href="#contact">{t.hero.cta}</Button>
       <Button href="#projects" variant="ghost">{t.hero.secondaryCta}</Button>
+      <Button href={resumePdfPath(locale)} variant="ghost" download>{t.hero.resume}</Button>
     </div>
     <ul class="hero__meta">
       <li>{profile.role} · {profile.location}</li>

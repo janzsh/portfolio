@@ -8,10 +8,12 @@ export interface LlmsInput {
   workMode: string;
   languages: { name: string; level: string }[];
   stack: Record<TechStatus, string[]>;
-  experience: { role: string; company: string; period: string; summary: string }[];
+  experience: { role: string; company: string; period: string; summary: string; highlight?: string }[];
   /** Real work only: the caller leaves sample projects out. */
   projects: { name: string; year: string; summary: string; href: string }[];
   social: { github: string; linkedin: string };
+  /** Site path of the résumé PDF. */
+  resumePdf: string;
 }
 
 const STATUS_LABEL: Record<TechStatus, string> = { production: 'In production', 'hands-on': 'Hands-on', learning: 'Learning' };
@@ -28,13 +30,13 @@ export function llmsTxt(input: LlmsInput): string {
     `> ${input.description}`,
     `Based in ${input.location}. Work mode: ${input.workMode}. Languages: ${input.languages.map((language) => `${language.name} (${language.level})`).join(', ')}.`,
     ['## Stack', ...stack].join('\n'),
-    ['## Experience', ...input.experience.map((job) => `- ${job.role}, ${job.company} (${job.period}): ${job.summary}`)].join('\n'),
+    ['## Experience', ...input.experience.map((job) => `- ${job.role}, ${job.company} (${job.period}): ${job.summary}${job.highlight ? ` Result: ${job.highlight}.` : ''}`)].join('\n'),
     ['## Projects', ...input.projects.map((project) => `- [${project.name}](${project.href}) (${project.year}): ${project.summary}`)].join('\n'),
     [
       '## Links',
       `- Website (English): ${url('/')}`,
       `- Website (Español): ${url('/es/')}`,
-      `- Résumé: ${url('/resume')}`,
+      `- Résumé: ${url('/resume')} (PDF: ${url(input.resumePdf)})`,
       `- GitHub: ${input.social.github}`,
       `- LinkedIn: ${input.social.linkedin}`,
       `- Contact: ${url('/#contact')} (the form is the way to write; no email is published on purpose)`,

@@ -9,7 +9,11 @@ const input: LlmsInput = {
   workMode: 'Remote',
   languages: [{ name: 'English', level: 'Native' }],
   stack: { production: ['Python', 'SQL'], 'hands-on': ['Go'], learning: [] },
-  experience: [{ role: 'Engineer', company: 'Acme', period: 'Jan 2020 – Present', summary: 'Ran the data platform.' }],
+  experience: [
+    { role: 'Engineer', company: 'Acme', period: 'Jan 2020 – Present', summary: 'Ran the data platform.', highlight: '3× faster queries' },
+    { role: 'Intern', company: 'Initech', period: 'Jan 2019 – Dec 2019', summary: 'Wrote reports.' },
+  ],
+  resumePdf: '/cv/ada-cv-en.pdf',
   projects: [{ name: 'Engine', year: '2024', summary: 'An analytical engine.', href: 'https://github.com/ada/engine' }],
   social: { github: 'https://github.com/ada', linkedin: 'https://www.linkedin.com/in/ada' },
 };
@@ -31,8 +35,14 @@ describe('llmsTxt', () => {
     expect(text).not.toContain('Learning');
   });
   it('lists experience and projects with their summaries', () => {
-    expect(text).toContain('- Engineer, Acme (Jan 2020 – Present): Ran the data platform.');
     expect(text).toContain('- [Engine](https://github.com/ada/engine) (2024): An analytical engine.');
+  });
+  it('adds the measurable result of a role after its summary, and nothing when there is none', () => {
+    expect(text).toContain('- Engineer, Acme (Jan 2020 – Present): Ran the data platform. Result: 3× faster queries.');
+    expect(text).toContain('- Intern, Initech (Jan 2019 – Dec 2019): Wrote reports.\n');
+  });
+  it('links the downloadable résumé PDF', () => {
+    expect(text).toContain('https://janz.dev/cv/ada-cv-en.pdf');
   });
   it('points to both language versions and the profiles, and says why there is no email', () => {
     expect(text).toContain('https://janz.dev/es/');
