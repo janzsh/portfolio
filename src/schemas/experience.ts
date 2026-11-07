@@ -8,6 +8,8 @@ export const experienceSchema = z.object({
   mode: z.string(),
   location: z.string(),
   summary: z.string(),
+  /** One-line, measurable result shown on the card itself. */
+  highlight: z.string().optional(),
   start: dateString,
   end: dateString.optional(),
   responsibilities: z.array(z.string()).default([]),

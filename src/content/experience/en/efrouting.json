@@ -4,6 +4,7 @@
   "mode": "Remote",
   "location": "Barranquilla, Colombia",
   "summary": "Backend and data work with data-science and backend teams: scrapers, ETL pipelines and the Linux and AWS infrastructure that runs them.",
+  "highlight": "13× ETL throughput · a 4 h pipeline now runs in 1 h at most",
   "start": "09/02/2026",
   "responsibilities": [
     "Backend development",
