@@ -31,7 +31,8 @@
 - **Accessibility is measured, not claimed.** WCAG 2.2 AA checked with axe-core across every page, theme and viewport, plus keyboard, focus and reduced-motion handling.
 - **A contact form that does not leak.** Hexagonal server code (ports and adapters), honeypot, rate limiting and escaped emails. No email address or phone number is published anywhere in the HTML.
 - **The career as a codebase.** An interactive, VS Code-style explorer built from the same content: open `experience/*.json`, `projects/*.md` or the README in tabs, with syntax highlighting that works in both themes. It is a lazy Preact island of ~4.5 KB gzip that never loads on small screens.
-- **Printable résumé.** `/resume` is a paper-style page that always uses the light palette and prints to a clean two-page PDF.
+- **A résumé recruiters can download.** `/resume` is a paper-style page that always uses the light palette, and `pnpm cv` prints it to real, text-based two-page PDFs (English and Spanish) that the hero links to directly, so the file can go straight into an ATS.
+- **Evidence over adjectives.** Every role shows its measurable result on the card (13× ETL throughput, −17% latency), and every project links to a public repository.
 
 <div align="center">
 <img src="docs/screenshots/skills-dark.webp" alt="Skills section in the dark theme, grouped by domain" width="49%" />
@@ -57,7 +58,7 @@ Measured on a local static production build served with gzip, home page with the
 | Core Web Vitals (lab) | LCP **0.8 s** mobile · CLS **0** · TBT **0 ms** |
 | axe-core, WCAG 2.0/2.1/2.2 A + AA + best practices | **0 violations** in 36 runs (9 pages × light/dark × desktop/mobile), plus 8 more on the home page with the IDE hydrated and in use |
 | Weight of the home page | ~140 KiB over 8 requests, including three fonts |
-| Unit tests | 80+ passing |
+| Unit tests | 130+ passing |
 
 The audit found and fixed real issues along the way: a 0.12 layout shift caused by web fonts swapping under the headline (fixed with a latin-only subset and preload), duplicate meta descriptions, and a missing focus move on form errors, and an ARIA `tablist` in the IDE that illegally contained close buttons (replaced by a plain list of open files).
 
@@ -170,7 +171,8 @@ pnpm dev
 | `pnpm check` | `astro sync` + strict `tsc --noEmit` |
 | `pnpm verify` | Types, tests and build in one go |
 | `pnpm audit:web` | axe-core + Lighthouse against the last build (run `pnpm build` first) |
-| `pnpm og` | Regenerate `public/og.png` (run it inside `nix develop`) |
+| `pnpm og` | Regenerate `public/og.png` with the portrait (run it inside `nix develop`) |
+| `pnpm cv` | Print the built `/resume` pages to `public/cv/*.pdf` (run `pnpm build` first; rerun after content changes) |
 
 ## Testing
 
