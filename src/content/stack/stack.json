@@ -52,7 +52,8 @@
         "experience:igd",
         "project:igd-plus",
         "project:efrouting",
-        "experience:efrouting"
+        "experience:efrouting",
+        "project:portfolio"
       ]
     },
     {
@@ -105,7 +106,8 @@
       "category": "language",
       "since": "01/2020",
       "usedIn": [
-        "experience:igd"
+        "experience:igd",
+        "project:flowmind"
       ]
     },
     {
@@ -126,7 +128,8 @@
       "since": "08/2021",
       "usedIn": [
         "experience:igd",
-        "experience:freelance"
+        "experience:freelance",
+        "project:flowmind"
       ]
     },
     {
@@ -146,7 +149,8 @@
       "language": "TypeScript",
       "since": "08/2023",
       "usedIn": [
-        "experience:igd"
+        "experience:igd",
+        "project:portfolio"
       ]
     },
     {
@@ -159,7 +163,11 @@
     },
     {
       "name": "PostgreSQL",
-      "group": "data"
+      "group": "data",
+      "usedIn": [
+        "project:flowmind",
+        "project:auth-core"
+      ]
     },
     {
       "name": "MySQL",
@@ -174,7 +182,10 @@
     },
     {
       "name": "Redis / Valkey",
-      "group": "data"
+      "group": "data",
+      "usedIn": [
+        "project:flowmind"
+      ]
     },
     {
       "name": "DynamoDB",
@@ -227,7 +238,9 @@
       "group": "cloud",
       "usedIn": [
         "experience:igd",
-        "experience:efrouting"
+        "experience:efrouting",
+        "project:flowmind",
+        "project:auth-core"
       ]
     },
     {
@@ -250,6 +263,15 @@
       "status": "hands-on",
       "usedIn": [
         "project:neovim"
+      ]
+    },
+    {
+      "name": "Rust",
+      "group": "also",
+      "category": "language",
+      "status": "hands-on",
+      "usedIn": [
+        "project:auth-core"
       ]
     }
   ]

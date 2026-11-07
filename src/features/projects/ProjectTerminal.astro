@@ -1,0 +1,101 @@
+---
+import { repoSlug } from './repo-slug';
+
+// Decorative cover for projects without a screenshot; the card text carries the same facts.
+
+interface Props { id: string; repo?: string; kind: string; skills: string[]; }
+const { id, repo, kind, skills } = Astro.props;
+const slug = repoSlug(repo);
+const stack = skills.slice(0, 3);
+---
+<div class="terminal" aria-hidden="true">
+  <div class="terminal__bar">
+    <span class="terminal__dots"><i></i><i></i><i></i></span>
+    <span class="terminal__path">~/{id}</span>
+  </div>
+  <pre class="terminal__body"><code>{slug
+    ? <Fragment><span class="terminal__prompt">$</span> gh repo clone <span class="terminal__string">{slug}</span></Fragment>
+    : <Fragment><span class="terminal__prompt">$</span> cd ~/{id}{' '}<span class="terminal__comment"># private repository</span></Fragment>}
+{'{'}
+  <span class="terminal__key">"kind"</span>: <span class="terminal__string">"{kind}"</span>,
+  <span class="terminal__key">"stack"</span>: [{stack.map((skill, index) => <Fragment><span class="terminal__literal">"{skill}"</span>{index < stack.length - 1 && ', '}</Fragment>)}]
+{'}'}</code></pre>
+</div>
+
+<style lang="scss">
+  @use '../../styles/abstracts' as *;
+
+  .terminal {
+    width: 86%;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.6;
+    color: rgb(var(--color-fg));
+    background: rgba(var(--color-surface), 0.92);
+    border: 1px solid rgb(var(--color-border-strong));
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-glow);
+
+    @include motion-safe {
+      transition: transform 0.6s var(--ease);
+    }
+
+    :global(.project:hover) & {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    &__bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-1) var(--space-3);
+      background: rgb(var(--color-surface-2));
+      border-bottom: 1px solid rgb(var(--color-border));
+    }
+
+    &__dots {
+      display: flex;
+      gap: var(--space-1);
+
+      i {
+        width: 8px;
+        height: 8px;
+        background: rgb(var(--color-border-strong));
+        border-radius: 50%;
+      }
+    }
+
+    &__path {
+      color: rgb(var(--color-fg-muted));
+    }
+
+    &__body {
+      margin: 0;
+      padding: var(--space-3);
+      overflow: hidden;
+      white-space: pre;
+      text-overflow: ellipsis;
+    }
+
+    &__prompt {
+      color: rgb(var(--color-syntax-code));
+    }
+
+    &__key {
+      color: rgb(var(--color-syntax-key));
+    }
+
+    &__string {
+      color: rgb(var(--color-syntax-string));
+    }
+
+    &__literal {
+      color: rgb(var(--color-syntax-literal));
+    }
+
+    &__comment {
+      color: rgb(var(--color-fg-faint));
+    }
+  }
+</style>

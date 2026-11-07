@@ -6,6 +6,7 @@ import type { ProjectItem } from '../../data/queries';
 import { ui } from '../../i18n/ui';
 import type { Locale } from '../../i18n/locales';
 import { mediaTone } from './media-tone';
+import ProjectTerminal from './ProjectTerminal.astro';
 
 interface Props { locale: Locale; project: ProjectItem; level?: 'h2' | 'h3'; }
 const { locale, project, level: Heading = 'h3' } = Astro.props;
@@ -18,11 +19,11 @@ const dialogId = `project-${project.id}`;
   <div class={`project__media project__media--tone-${mediaTone(project.id)}`}>
     {project.picture
       ? <img class="project__image" src={project.picture} alt="" width="640" height="360" loading="lazy" decoding="async" />
-      : <span class="project__monogram" aria-hidden="true">{project.name.slice(0, 2).toUpperCase()}</span>}
+      : <ProjectTerminal id={project.id} repo={project.repo} kind={project.kind} skills={project.skills} />}
     {project.placeholder && <span class="project__sample">{t.projects.sample}</span>}
   </div>
   <div class="project__content">
-    <p class="project__meta">{project.year} · {project.type}</p>
+    <p class="project__meta">{project.year} · {t.filters.types[project.type]}</p>
     <Heading class="project__title">{project.name}</Heading>
     <p class="project__summary">{project.summary}</p>
     <div class="project__tags">{project.skills.slice(0, 4).map((skill) => <Tag>{skill}</Tag>)}</div>
@@ -30,7 +31,7 @@ const dialogId = `project-${project.id}`;
 </article>
 
 <Dialog id={dialogId} closeLabel={t.common.close}>
-  <p class="project__meta">{project.year} · {project.type}{project.role ? ` · ${project.role}` : ''}</p>
+  <p class="project__meta">{project.year} · {t.filters.types[project.type]}{project.role ? ` · ${project.role}` : ''}</p>
   <h3 class="project-dialog__title" id={`${dialogId}-title`}>{project.name}</h3>
   {project.placeholder && <p class="project-dialog__note">{t.projects.sample}</p>}
   <div class="project__tags">{project.skills.map((skill) => <Tag tone="accent">{skill}</Tag>)}</div>
@@ -107,14 +108,6 @@ const dialogId = `project-${project.id}`;
 
     &:hover &__image {
       transform: scale(1.04);
-    }
-
-    &__monogram {
-      font-family: var(--font-display);
-      font-size: 4.5rem;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      color: rgb(var(--color-fg));
     }
 
     &__sample {

@@ -6,8 +6,9 @@ kind: "script"
 role: "Autor"
 summary: "Una configuración ligera de Neovim en Lua para liberar RAM para los servicios que realmente corro, sin perder un flujo de desarrollo completo."
 skills: ["Lua", "Neovim", "LSP", "Treesitter"]
-featured: true
-order: 3
+repo: "https://github.com/cd-janz/neovim"
+featured: false
+order: 6
 ---
 **Problema.** Los IDEs pesados competían por memoria con los microservicios locales.
 
