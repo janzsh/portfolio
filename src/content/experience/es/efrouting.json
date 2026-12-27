@@ -15,7 +15,7 @@
   "achievements": [
     "Migré de Python a Go un pipeline de ingesta de datos de fuentes externas y lo escalé a cuatro contenedores Docker: de unos 8 mil registros limpios en 2 horas con una instancia a casi 200 mil en 6 horas.",
     "Optimicé un ETL interno que tardaba de 2 a 4 horas y tenía picos de más de 60 GB de RAM que tumbaban la tarea en ECS Fargate: ahora termina en máximo 1 hora, con picos de 36–40 GB según los logs, y el fallo por memoria no volvió a ocurrir.",
-    "Construyo y opero servicios en Python y TypeScript con SQL, sobre servidores Linux y AWS."
+    "Construyo y opero APIs REST y servicios en Python y TypeScript con SQL y pruebas automatizadas, sobre servidores Linux y AWS."
   ],
   "stack": [
     "Python",
