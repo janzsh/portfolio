@@ -26,7 +26,9 @@
       "status": "production",
       "usedIn": [
         "experience:igd",
-        "experience:efrouting"
+        "experience:efrouting",
+        "project:oniricat",
+        "project:sardine"
       ]
     },
     {
@@ -101,7 +103,8 @@
       "status": "production",
       "usedIn": [
         "experience:efrouting",
-        "project:auth-core"
+        "project:oniricat",
+        "project:sardine"
       ]
     },
     {
@@ -119,7 +122,8 @@
       "language": "Go",
       "status": "hands-on",
       "usedIn": [
-        "project:auth-core"
+        "project:oniricat",
+        "project:sardine"
       ]
     },
     {
@@ -139,6 +143,35 @@
       ]
     },
     {
+      "name": "REST",
+      "group": "backend",
+      "status": "production",
+      "usedIn": [
+        "experience:efrouting",
+        "project:oniricat",
+        "project:sardine"
+      ]
+    },
+    {
+      "name": "Node.js",
+      "group": "backend",
+      "status": "production",
+      "usedIn": [
+        "experience:igd",
+        "experience:freelance",
+        "experience:efrouting"
+      ]
+    },
+    {
+      "name": "JavaScript",
+      "group": "backend",
+      "category": "language",
+      "status": "hands-on",
+      "usedIn": [
+        "project:portfolio"
+      ]
+    },
+    {
       "name": "SQL",
       "group": "data",
       "since": "03/2020",
@@ -152,7 +185,8 @@
       "group": "data",
       "status": "hands-on",
       "usedIn": [
-        "project:auth-core"
+        "project:oniricat",
+        "project:sardine"
       ]
     },
     {
@@ -177,7 +211,7 @@
       "usedIn": [
         "experience:efrouting",
         "experience:igd",
-        "project:auth-core"
+        "project:oniricat"
       ]
     },
     {
@@ -233,7 +267,8 @@
       "usedIn": [
         "experience:igd",
         "experience:efrouting",
-        "project:auth-core"
+        "project:oniricat",
+        "project:sardine"
       ]
     },
     {
@@ -242,6 +277,26 @@
       "status": "production",
       "usedIn": [
         "experience:efrouting"
+      ]
+    },
+    {
+      "name": "Git",
+      "group": "cloud",
+      "status": "production",
+      "usedIn": [
+        "experience:efrouting",
+        "project:portfolio"
+      ]
+    },
+    {
+      "name": "GitHub Actions",
+      "group": "cloud",
+      "status": "production",
+      "usedIn": [
+        "experience:efrouting",
+        "project:portfolio",
+        "project:oniricat",
+        "project:sardine"
       ]
     },
     {
@@ -257,7 +312,9 @@
       "status": "production",
       "usedIn": [
         "experience:igd",
-        "experience:freelance"
+        "experience:freelance",
+        "project:oniricat",
+        "project:sardine"
       ]
     },
     {
@@ -268,7 +325,9 @@
       "status": "production",
       "usedIn": [
         "experience:igd",
-        "experience:freelance"
+        "experience:freelance",
+        "project:oniricat",
+        "project:sardine"
       ]
     },
     {
@@ -292,6 +351,44 @@
       "usedIn": [
         "experience:igd"
       ]
+    },
+    {
+      "name": "Jest",
+      "group": "also",
+      "status": "production",
+      "usedIn": [
+        "experience:efrouting"
+      ]
+    },
+    {
+      "name": "pytest",
+      "group": "also",
+      "status": "production",
+      "usedIn": [
+        "experience:efrouting"
+      ]
+    },
+    {
+      "name": "Scrum",
+      "group": "also",
+      "status": "production",
+      "usedIn": [
+        "experience:igd"
+      ]
+    },
+    {
+      "name": "Jira",
+      "group": "also",
+      "status": "production",
+      "usedIn": [
+        "experience:igd"
+      ]
+    },
+    {
+      "name": "Postman",
+      "group": "also",
+      "status": "hands-on",
+      "usedIn": []
     },
     {
       "name": "Lua",
